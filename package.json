@@ -1,0 +1,14 @@
+{
+  "name": "vehicle-dealership-pms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static PMS starter for a vehicle dealership organization.",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve .",
+    "test": "echo \"No automated tests configured yet\""
+  },
+  "devDependencies": {
+    "serve": "^14.2.5"
+  }
+}

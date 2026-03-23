@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveDesk PMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <p class="eyebrow">Vehicle Dealership PMS</p>
+        <h1>DriveDesk</h1>
+        <p class="muted">A practical starter system for sales, service, inventory, and team operations.</p>
+      </div>
+
+      <nav class="nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#customers">Customers</a>
+        <a href="#deals">Deals</a>
+        <a href="#service">Service</a>
+        <a href="#tasks">Tasks</a>
+      </nav>
+
+      <section class="panel slim">
+        <h2>What This Covers</h2>
+        <ul class="checklist">
+          <li>Vehicle stock tracking</li>
+          <li>Lead and customer records</li>
+          <li>Sales pipeline management</li>
+          <li>Service job monitoring</li>
+          <li>Internal task coordination</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="content">
+      <section id="dashboard" class="hero">
+        <div>
+          <p class="eyebrow">Operations Snapshot</p>
+          <h2>Run the dealership from one working screen.</h2>
+          <p class="muted">This PMS starter organizes sales, after-sales service, and inventory control for a dealership team.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary" data-scroll-target="inventory-form">Add Vehicle</button>
+          <button class="secondary" data-scroll-target="customer-form">Add Customer</button>
+        </div>
+      </section>
+
+      <section class="stats" id="metrics"></section>
+
+      <section class="grid two">
+        <article id="inventory" class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Inventory</p>
+              <h2>Current Vehicle Stock</h2>
+            </div>
+            <span class="badge" id="inventory-count">0 vehicles</span>
+          </div>
+          <form id="inventory-form" class="entry-form">
+            <input name="model" placeholder="Model name" required>
+            <input name="brand" placeholder="Brand" required>
+            <input name="year" placeholder="Year" type="number" min="2000" max="2099" required>
+            <input name="price" placeholder="Price" type="number" min="0" required>
+            <select name="status" required>
+              <option value="Available">Available</option>
+              <option value="Reserved">Reserved</option>
+              <option value="Sold">Sold</option>
+            </select>
+            <button type="submit" class="primary">Save Vehicle</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle</th>
+                  <th>Year</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="customers" class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Customers</p>
+              <h2>Leads and Buyers</h2>
+            </div>
+            <span class="badge" id="customer-count">0 customers</span>
+          </div>
+          <form id="customer-form" class="entry-form">
+            <input name="name" placeholder="Customer name" required>
+            <input name="phone" placeholder="Phone number" required>
+            <input name="interest" placeholder="Interested vehicle" required>
+            <select name="stage" required>
+              <option value="New Lead">New Lead</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Negotiation">Negotiation</option>
+              <option value="Converted">Converted</option>
+            </select>
+            <button type="submit" class="primary">Save Customer</button>
+          </form>
+          <div class="card-list" id="customer-list"></div>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article id="deals" class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Deals</p>
+              <h2>Sales Pipeline</h2>
+            </div>
+            <span class="badge" id="deal-count">0 deals</span>
+          </div>
+          <form id="deal-form" class="entry-form">
+            <input name="customer" placeholder="Customer name" required>
+            <input name="vehicle" placeholder="Vehicle model" required>
+            <input name="value" placeholder="Deal value" type="number" min="0" required>
+            <select name="stage" required>
+              <option value="Quotation">Quotation</option>
+              <option value="Finance Review">Finance Review</option>
+              <option value="Delivery Planned">Delivery Planned</option>
+              <option value="Closed Won">Closed Won</option>
+            </select>
+            <button type="submit" class="primary">Save Deal</button>
+          </form>
+          <div class="card-list compact" id="deal-list"></div>
+        </article>
+
+        <article id="service" class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Service</p>
+              <h2>Workshop Jobs</h2>
+            </div>
+            <span class="badge" id="service-count">0 jobs</span>
+          </div>
+          <form id="service-form" class="entry-form">
+            <input name="vehicle" placeholder="Vehicle / Reg no." required>
+            <input name="advisor" placeholder="Service advisor" required>
+            <input name="job" placeholder="Job type" required>
+            <select name="status" required>
+              <option value="Booked">Booked</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Waiting Parts">Waiting Parts</option>
+              <option value="Ready for Delivery">Ready for Delivery</option>
+            </select>
+            <button type="submit" class="primary">Save Job</button>
+          </form>
+          <div class="card-list compact" id="service-list"></div>
+        </article>
+      </section>
+
+      <section id="tasks" class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Team Tasks</p>
+            <h2>Daily Coordination Board</h2>
+          </div>
+          <span class="badge" id="task-count">0 tasks</span>
+        </div>
+        <form id="task-form" class="entry-form task-grid">
+          <input name="title" placeholder="Task title" required>
+          <input name="owner" placeholder="Owner" required>
+          <input name="deadline" type="date" required>
+          <select name="priority" required>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button type="submit" class="primary">Add Task</button>
+        </form>
+        <div class="task-board" id="task-board"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="task-template">
+    <article class="task-card">
+      <div class="task-row">
+        <h3></h3>
+        <span class="priority-pill"></span>
+      </div>
+      <p class="muted owner"></p>
+      <p class="deadline"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
